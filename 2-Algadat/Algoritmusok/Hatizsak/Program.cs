@@ -5,7 +5,7 @@ namespace Hatizsak
     {
         static void Main(string[] args)
         {
-            using StreamReader sr = new("../../../Forras/be1.txt");
+            using StreamReader sr = new("../../../Forras/be2.txt");
             int k = int.Parse(sr.ReadLine()!.Split(" ")[1]);
             List<int> weights = sr.ReadLine()!.Split(" ").Select(int.Parse).ToList();
             List<int> values = sr.ReadLine()!.Split(" ").Select(int.Parse).ToList();
@@ -15,7 +15,7 @@ namespace Hatizsak
         private static void Backpack(int k, List<int> weights, List<int> values)
         {
             int n = weights.Count;
-            int[,] opt = new int[n+1, k+1];
+            int[,] opt = new int[n+1, k+1]; // opt[i, j]: az optimális megoldás i tárgy j kapacitás esetén
 
             opt[0, 0] = 0;
 
@@ -49,14 +49,32 @@ namespace Hatizsak
                 }
             }
 
-            for (int i = 0; i < n+1; i++)
+            //for (int i = 0; i < n+1; i++)
+            //{
+            //    for (int j = 0; j < k+1; j++)
+            //    {
+            //        Console.Write(opt[i, j] + " ");
+            //    }
+            //    Console.WriteLine();
+            //}
+
+            Console.WriteLine(opt[n, k]);
+
+            List<int> chosen = [];
+            int r = n; // r, c: sorszámok (nem indexek)
+            int c = k;
+            while (r != 0)
             {
-                for (int j = 0; j < k+1; j++)
+                if (opt[r, c] > opt[r-1, c])
                 {
-                    Console.Write(opt[i, j] + " ");
+                    chosen.Add(r); // választottuk ezt a tárgyat
+                    c -= weights[r-1];
                 }
-                Console.WriteLine();
+                r--;
             }
+            Console.WriteLine(chosen.Count);
+            chosen.Reverse();
+            Console.WriteLine(string.Join(" ", chosen));
         }
     }
 }
