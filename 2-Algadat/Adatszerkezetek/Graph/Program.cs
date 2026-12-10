@@ -4,7 +4,11 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            Graph g = new(6);
+            g.AddEdge(1, 2);
+            g.AddEdge(1, 3);
+            g.AddEdge(2, 5);
+            Console.WriteLine(g);
         }
     }
 }
