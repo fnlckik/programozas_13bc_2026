@@ -25,7 +25,7 @@
         }
 
         // Eltárolja (p, q) élt. p=1..n, q=1..n
-        public void AddEdge(int p, int q)
+        public void AddEdge(int p, int q, int w = 0)
         {
             matrix[p-1, q-1] = true;
             matrix[q-1, p-1] = true;
@@ -110,7 +110,7 @@
         }
 
         // p és q között halad él
-        public void AddEdge(int p, int q)
+        public void AddEdge(int p, int q, int w = 0)
         {
             nodes[p - 1].Add(q - 1);
             nodes[q - 1].Add(p - 1);
