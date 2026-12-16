@@ -7,12 +7,18 @@
     // Irányítatlan, súlyozatlan (u = undirected, u = unweight)
     // Tegyük fel, hogy a gráf egyszerű (nincs hurok, nincs többszörös él)
 
-    public class Graph
+    // Csúcsmátrix
+    public class GraphA : IGraph
     {
         private int n; // csúcsok száma
         private bool[,] matrix; // matrix[i, j]: i+1. és j+1. csúcsok között van-e él?
 
-        public Graph(int n)
+        public GraphA(int n)
+        {
+            Resize(n);
+        }
+
+        public void Resize(int n)
         {
             this.n = n;
             this.matrix = new bool[n, n];
@@ -79,6 +85,75 @@
             }
             result += "}";
             return result;
+        }
+    }
+
+    // Csúcslista
+    public class GraphB : IGraph
+    {
+        private int n; // csúcsok száma
+        private List<List<int>> nodes;
+
+        public GraphB(int n)
+        {
+            Resize(n);
+        }
+
+        public void Resize(int n)
+        {
+            this.n = n;
+            nodes = [];
+            for (int i = 0; i < n; i++)
+            {
+                nodes.Add([]); // row
+            }
+        }
+
+        // p és q között halad él
+        public void AddEdge(int p, int q)
+        {
+            nodes[p - 1].Add(q - 1);
+            nodes[q - 1].Add(p - 1);
+        }
+
+        // Van-e (p, q) él? => O(n) => O(Degree(p))
+        public bool HasEdge(int p, int q)
+        {
+            return nodes[p - 1].Contains(q - 1);
+        }
+
+        // Mennyi a "p" csúcs fokszáma? => O(1)
+        public int Degree(int p)
+        {
+            return nodes[p - 1].Count;
+        }
+
+        // A "p" csúcs "i". (i=1..Degree(p)) szomszédját adja meg. => O(1)
+        public int GetNeighbor(int p, int i)
+        {
+            return nodes[p - 1][i - 1] + 1;
+        }
+
+        public override string ToString()
+        {
+            string s = "graph G {\n    ";
+            for (int i = 1; i <= n; i++)
+            {
+                s += i + " ";
+            }
+            s += "\n";
+            for (int i = 0; i < n; i++)
+            {
+                for (int j = 0; j < nodes[i].Count; j++)
+                {
+                    if (i < nodes[i][j]) // Ne írjuk ki duplán
+                    {
+                        s += $"    {i + 1} -- {nodes[i][j] + 1}\n";
+                    }
+                }
+            }
+            s += "}";
+            return s;
         }
     }
 }
